@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buddy Dashboard - HomeBuddy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --brown: #8a4313;
+    --brown-dark: #6f2f09;
+    --cream: #fbfbfa;
+    --muted: #6b7280;
+    --border: #ededed;
+    --dark: #111111;
+    --green: #15803d;
+    --green-bg: #ecfdf5;
+    --orange: #b45309;
+    --orange-bg: #fff7ed;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --shadow: 0 14px 38px rgba(0,0,0,0.045);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    background: #fafafa;
+    color: var(--dark);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 36px;
+}
+
+/* Header */
+header {
+    background: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 18px 54px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--brown);
+    font-weight: 700;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: 700;
+    color: #555555;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--brown);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logout-link {
+    font-size: 14px;
+    font-weight: 700;
+    color: #555555;
+}
+
+.top-btn {
+    border: none;
+    background: var(--brown);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 999px;
+}
+
+.top-btn:hover {
+    background: var(--brown-dark);
+}
+
+/* Page */
+.page {
+    padding: 34px 0 80px;
+}
+
+/* Merchant Profile */
+.merchant-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+}
+
+.merchant-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: center;
+}
+
+.merchant-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.merchant-photo {
+    width: 86px;
+    height: 86px;
+    border-radius: 22px;
+    object-fit: cover;
+    border: 3px solid #f5eee8;
+}
+
+.merchant-name h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
+.merchant-name p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.merchant-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.tag {
+    background: #f5f5f4;
+    color: #444444;
+    border: 1px solid #eeeeee;
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.tag.open {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: #bbf7d0;
+}
+
+.merchant-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.status-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fbfbfa;
+    border: 1px solid #eee7df;
+    padding: 12px;
+    border-radius: 16px;
+}
+
+.status-control span {
+    font-size: 13px;
+    font-weight: 800;
+    color: #333333;
+}
+
+.switch {
+    width: 54px;
+    height: 30px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    position: relative;
+    transition: .2s;
+}
+
+.switch::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+    transition: .2s;
+}
+
+.switch.on {
+    background: var(--green);
+}
+
+.switch.on::before {
+    left: 28px;
+}
+
+.secondary-btn,
+.primary-btn,
+.danger-btn,
+.blue-btn {
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    border: 1px solid #ddd8d4;
+    background: #ffffff;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: #ffffff;
+    border-color: var(--green);
+}
+
+.blue-btn {
+    background: var(--blue);
+    color: #ffffff;
+    border-color: var(--blue);
+}
+
+.danger-btn {
+    color: var(--red);
+    border-color: #f3d3d3;
+}
+
+/* Stats */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.025);
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #f7eee7;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    font-weight: 900;
+    margin-bottom: 4px;
+}
+
+.stat-card strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+.stat-card small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Layout */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr 320px;
+    gap: 22px;
+    align-items: start;
+}
+
+/* Sidebar */
+.sidebar {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    position: sticky;
+    top: 88px;
+}
+
+.sidebar-title {
+    color: #999999;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin: 6px 10px 12px;
+}
+
+.side-link {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #555555;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: #f7eee7;
+    color: var(--brown);
+}
+
+/* Cards */
+.card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.025);
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.card-sub {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    border: 1px solid #e7ddd5;
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.tab.active {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: #ffffff;
+}
+
+/* Request Cards */
+.request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.request-card {
+    border: 1px solid #f0ece8;
+    border-radius: 18px;
+    background: #ffffff;
+    padding: 16px;
+    transition: .2s;
+}
+
+.request-card:hover {
+    border-color: #e4d4c8;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.035);
+}
+
+.request-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.customer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.customer-avatar {
+    width: 44px;
+    height: 44px;
+    background: #f1e4da;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-weight: 900;
+}
+
+.customer strong {
+    display: block;
+    font-size: 14px;
+}
+
+.customer span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.badge {
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.pending {
+    background: var(--orange-bg);
+    color: var(--orange);
+}
+
+.accepted {
+    background: var(--green-bg);
+    color: var(--green);
+}
+
+.completed {
+    background: var(--blue-bg);
+    color: var(--blue);
+}
+
+.declined {
+    background: var(--red-bg);
+    color: var(--red);
+}
+
+.request-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.request-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.info-box {
+    background: #fbfbfa;
+    border: 1px solid #f1eee9;
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 12px;
+    color: #444444;
+}
+
+.info-box b {
+    display: block;
+    color: #111111;
+    margin-bottom: 2px;
+}
+
+.request-note {
+    font-size: 13px;
+    color: #555555;
+    background: #fbfbfa;
+    border-left: 3px solid #ddcfc4;
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+
+.request-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.empty-state {
+    display: none;
+    text-align: center;
+    border: 1px dashed #ddd8d4;
+    color: var(--muted);
+    border-radius: 16px;
+    padding: 30px;
+    font-size: 14px;
+}
+
+.empty-state strong {
+    display: block;
+    color: #111111;
+    margin-bottom: 4px;
+}
+
+/* Right side */
+.profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 16px;
+}
+
+.profile-mini img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.profile-mini strong {
+    display: block;
+    font-size: 15px;
+}
+
+.profile-mini span {
+    display: block;
+    color: #f59e0b;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.list-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #f2f2f2;
+    padding-bottom: 11px;
+    font-size: 13px;
+}
+
+.list-row:last-child {
+    border-bottom: none;
+}
+
+.list-row span {
+    color: #555555;
+}
+
+.service-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.service-row:last-child {
+    border-bottom: none;
+}
+
+.service-row strong {
+    font-size: 13px;
+}
+
+.service-row span {
+    font-size: 13px;
+    color: var(--brown);
+    font-weight: 900;
+}
+
+.icon-btn {
+    border: 1px solid #e7ddd5;
+    background: #ffffff;
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #555555;
+}
+
+.add-service-form {
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.input {
+    width: 100%;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    background: #fbfbfa;
+    padding: 11px;
+    font-size: 13px;
+    outline: none;
+}
+
+.input:focus {
+    border-color: var(--brown);
+    background: #ffffff;
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.schedule-item {
+    display: flex;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.schedule-item:last-child {
+    border-bottom: none;
+}
+
+.time-pill {
+    background: #f7eee7;
+    color: var(--brown);
+    font-weight: 900;
+    font-size: 12px;
+    padding: 7px 9px;
+    border-radius: 999px;
+    height: max-content;
+}
+
+.schedule-item strong {
+    display: block;
+    font-size: 13px;
+}
+
+.schedule-item span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translate(-50%, 20px);
+    background: #111111;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Footer */
+footer {
+    background: #ffffff;
+    border-top: 1px solid #f0f0f0;
+    padding: 30px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.footer-row strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--brown);
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .side-link {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 850px) {
+    header {
+        padding: 18px 24px;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .merchant-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .merchant-actions {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .request-info {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 0 22px;
+    }
+}
+
+@media (max-width: 560px) {
+    .merchant-left {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .merchant-name h1 {
+        font-size: 30px;
+    }
+
+    .stats-grid,
+    .sidebar-menu,
+    .add-service-form {
+        grid-template-columns: 1fr;
+    }
+
+    .card-head,
+    .request-top {
+        flex-direction: column;
+    }
+
+    .request-actions button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+<header>
+    <a href="HomeBuddyHOMEPAGE.html" class="logo">HomeBuddy</a>
+
+    <nav>
+        <a href="HomeBuddyHOMEPAGE.html">Home</a>
+        <a href="Services.html">Services</a>
+        <a href="Providers.html">Providers</a>
+        <a href="HowitWorks.html">How It Works</a>
+        <a href="BuddyDashboard.html" class="active">Buddy Dashboard</a>
+    </nav>
+
+    <div class="header-actions">
+        <a href="Login.html" class="logout-link">Logout</a>
+        <button class="top-btn" onclick="scrollToSection('requestsSection')">View Requests</button>
+    </div>
+</header>
+
+<main class="page">
+    <div class="container">
+
+        <section class="merchant-card" id="profileSection">
+            <div class="merchant-top">
+                <div class="merchant-left">
+                    <img class="merchant-photo" src="https://gcdnb.pbrd.co/images/ebXQKA0IsT0s.jpg" alt="Lawrence Quitola profile photo">
+
+                    <div class="merchant-name">
+                        <h1>Lawrence Quitola</h1>
+                        <p>Electrician • Small Repairs • Home Service Buddy</p>
+
+                        <div class="merchant-tags">
+                            <span class="tag open" id="openBadge">Open for bookings</span>
+                            <span class="tag">★★★★★ 4.9 Rating</span>
+                            <span class="tag">124 Jobs Completed</span>
+                            <span class="tag">Caloocan City</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="merchant-actions">
+                    <div class="status-control">
+                        <span id="availabilityText">Available today</span>
+                        <div class="switch on" id="availabilitySwitch" onclick="toggleAvailability()"></div>
+                    </div>
+
+                    <button class="secondary-btn" onclick="showToast('Edit profile is only a demo button.')">Edit Profile</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📥</div>
+                <span>New Requests</span>
+                <strong id="newCount">0</strong>
+                <small>Waiting for reply</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🛠</div>
+                <span>Active Jobs</span>
+                <strong id="activeCount">0</strong>
+                <small>Accepted jobs</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <span>Completed</span>
+                <strong id="completedCount">0</strong>
+                <small>Finished work</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">₱</div>
+                <span>Expected Pay</span>
+                <strong id="payTotal">₱0</strong>
+                <small>Accepted + completed</small>
+            </div>
+        </section>
+
+        <section class="dashboard-layout">
+
+            <aside class="sidebar">
+                <div class="sidebar-title">Menu</div>
+
+                <div class="sidebar-menu">
+                    <button class="side-link active" onclick="scrollToSection('requestsSection')">📦 Requests</button>
+                    <button class="side-link" onclick="scrollToSection('servicesSection')">🧰 My Services</button>
+                    <button class="side-link" onclick="scrollToSection('earningsSection')">💰 Earnings</button>
+                    <button class="side-link" onclick="scrollToSection('scheduleSection')">🗓 Schedule</button>
+                    <button class="side-link" onclick="scrollToSection('profileSection')">👤 Profile</button>
+                    <button class="side-link" onclick="showToast('Settings page is only a demo button.')">⚙ Settings</button>
+                </div>
+            </aside>
+
+            <section>
+                <div class="card" id="requestsSection">
+                    <div class="card-head">
+                        <div>
+                            <h2>Customer Requests</h2>
+                            <div class="card-sub">Manage new bookings, accepted jobs, and completed work.</div>
+                        </div>
+
+                        <div class="tabs">
+                            <button class="tab active" onclick="setFilter('all', this)">All</button>
+                            <button class="tab" onclick="setFilter('pending', this)">New</button>
+                            <button class="tab" onclick="setFilter('accepted', this)">Active</button>
+                            <button class="tab" onclick="setFilter('completed', this)">Done</button>
+                        </div>
+                    </div>
+
+                    <div class="request-list" id="requestList"></div>
+
+                    <div class="empty-state" id="emptyState">
+                        <strong>No request found</strong>
+                        Try another tab.
+                    </div>
+
+                    <button class="secondary-btn full-btn" onclick="addSampleRequest()">Add Sample Request</button>
+                </div>
+
+                <div class="card" id="earningsSection">
+                    <div class="card-head">
+                        <div>
+                            <h2>Earnings Summary</h2>
+                            <div class="card-sub">Simple income view for the Buddy.</div>
+                        </div>
+                    </div>
+
+                    <div class="list">
+                        <div class="list-row"><span>Completed Jobs Income</span><strong id="completedIncome">₱0</strong></div>
+                        <div class="list-row"><span>Accepted Jobs Income</span><strong id="acceptedIncome">₱0</strong></div>
+                        <div class="list-row"><span>Total Expected Pay</span><strong id="totalIncome">₱0</strong></div>
+                    </div>
+                </div>
+            </section>
+
+            <aside>
+                <div class="card">
+                    <h2>Buddy Profile</h2>
+
+                    <div class="profile-mini">
+                        <img src="https://gcdnb.pbrd.co/images/ebXQKA0IsT0s.jpg" alt="Buddy profile photo">
+                        <div>
+                            <strong>Lawrence Quitola</strong>
+                            <span>★★★★★ 4.9</span>
+                            <div class="card-sub">Electrician / Small Repairs</div>
+                        </div>
+                    </div>
+
+                    <div class="list">
+                        <div class="list-row"><span>Location</span><strong>Caloocan City</strong></div>
+                        <div class="list-row"><span>Experience</span><strong>4 years</strong></div>
+                        <div class="list-row"><span>Starting Rate</span><strong>₱250</strong></div>
+                        <div class="list-row"><span>Status</span><strong id="sideStatus">Open</strong></div>
+                    </div>
+                </div>
+
+                <div class="card" id="servicesSection">
+                    <div class="card-head">
+                        <div>
+                            <h2>My Services</h2>
+                            <div class="card-sub">Service tasks shown to users.</div>
+                        </div>
+                    </div>
+
+                    <div id="serviceList"></div>
+
+                    <div class="add-service-form">
+                        <input class="input" id="serviceName" placeholder="Add service">
+                        <input class="input" id="servicePrice" type="number" placeholder="Price">
+                    </div>
+
+                    <button class="top-btn full-btn" onclick="addService()">Add Service</button>
+                </div>
+
+                <div class="card" id="scheduleSection">
+                    <h2>Schedule</h2>
+
+                    <div id="scheduleList"></div>
+                </div>
+            </aside>
+
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container footer-row">
+        <strong>HomeBuddy</strong>
+        <span>Buddy Dashboard</span>
+    </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const requests = [
+    {
+        id: 1,
+        customer: 'Maria Santos',
+        area: 'Barangay 176',
+        task: 'Fix electric fan',
+        schedule: 'Today, 2:00 PM',
+        price: 250,
+        status: 'pending',
+        note: 'The electric fan turns on but the blade is not spinning properly.'
+    },
+    {
+        id: 2,
+        customer: 'John Cruz',
+        area: 'Bagong Silang',
+        task: 'Replace outlet',
+        schedule: 'Tomorrow, 9:00 AM',
+        price: 300,
+        status: 'pending',
+        note: 'One outlet in the bedroom is loose and needs replacement.'
+    },
+    {
+        id: 3,
+        customer: 'Ana Reyes',
+        area: 'Caloocan City',
+        task: 'Check minor wiring issue',
+        schedule: 'May 28, 10:30 AM',
+        price: 500,
+        status: 'accepted',
+        note: 'The kitchen light keeps blinking.'
+    },
+    {
+        id: 4,
+        customer: 'Mark Dela Cruz',
+        area: 'Novaliches',
+        task: 'Install one ceiling light',
+        schedule: 'May 24, 4:00 PM',
+        price: 450,
+        status: 'completed',
+        note: 'Ceiling light installation was finished.'
+    }
+];
+
+let services = [
+    { name: 'Fix electric fan', price: 250 },
+    { name: 'Replace outlet', price: 300 },
+    { name: 'Replace light bulb/socket', price: 200 },
+    { name: 'Check minor wiring issue', price: 500 },
+    { name: 'Install one ceiling light', price: 450 },
+    { name: 'Fix cabinet hinge', price: 250 },
+    { name: 'Paint one wall only', price: 500 }
+];
+
+let currentFilter = 'all';
+let sampleCounter = 1;
+
+function peso(value) {
+    return '₱' + Number(value).toLocaleString('en-PH');
+}
+
+function initials(name) {
+    return name
+        .split(' ')
+        .map(word => word[0])
+        .slice(0, 2)
+        .join('')
+        .toUpperCase();
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 1800);
+}
+
+function statusLabel(status) {
+    if (status === 'pending') return 'new request';
+    if (status === 'accepted') return 'active job';
+    if (status === 'completed') return 'completed';
+    return 'declined';
+}
+
+function renderRequests() {
+    const requestList = document.getElementById('requestList');
+    const emptyState = document.getElementById('emptyState');
+
+    requestList.innerHTML = '';
+
+    const shownRequests = requests.filter(request => {
+        return currentFilter === 'all' || request.status === currentFilter;
+    });
+
+    shownRequests.forEach(request => {
+        const card = document.createElement('div');
+        card.className = 'request-card';
+
+        card.innerHTML = `
+            <div class="request-top">
+                <div class="customer">
+                    <div class="customer-avatar">${initials(request.customer)}</div>
+                    <div>
+                        <strong>${request.customer}</strong>
+                        <span>${request.area}</span>
+                    </div>
+                </div>
+
+                <span class="badge ${request.status}">${statusLabel(request.status)}</span>
+            </div>
+
+            <h3>${request.task}</h3>
+
+            <div class="request-info">
+                <div class="info-box">
+                    <b>Schedule</b>
+                    ${request.schedule}
+                </div>
+
+                <div class="info-box">
+                    <b>Service Fee</b>
+                    ${peso(request.price)}
+                </div>
+
+                <div class="info-box">
+                    <b>Location</b>
+                    ${request.area}
+                </div>
+            </div>
+
+            <div class="request-note">${request.note}</div>
+
+            <div class="request-actions">
+                ${request.status === 'pending' ? `
+                    <button class="primary-btn" onclick="changeStatus(${request.id}, 'accepted')">Accept Job</button>
+                    <button class="danger-btn" onclick="changeStatus(${request.id}, 'declined')">Decline</button>
+                ` : ''}
+
+                ${request.status === 'accepted' ? `
+                    <button class="blue-btn" onclick="changeStatus(${request.id}, 'completed')">Mark as Done</button>
+                ` : ''}
+
+                ${request.status === 'completed' ? `
+                    <button class="secondary-btn" onclick="showToast('Receipt preview only for demo.')">View Receipt</button>
+                ` : ''}
+
+                ${request.status === 'declined' ? `
+                    <button class="secondary-btn" onclick="changeStatus(${request.id}, 'pending')">Undo</button>
+                ` : ''}
+            </div>
+        `;
+
+        requestList.appendChild(card);
+    });
+
+    emptyState.style.display = shownRequests.length ? 'none' : 'block';
+    updateStats();
+    renderSchedule();
+}
+
+function updateStats() {
+    const pending = requests.filter(request => request.status === 'pending').length;
+    const accepted = requests.filter(request => request.status === 'accepted').length;
+    const completed = requests.filter(request => request.status === 'completed').length;
+
+    const acceptedIncome = requests
+        .filter(request => request.status === 'accepted')
+        .reduce((sum, request) => sum + request.price, 0);
+
+    const completedIncome = requests
+        .filter(request => request.status === 'completed')
+        .reduce((sum, request) => sum + request.price, 0);
+
+    const totalIncome = acceptedIncome + completedIncome;
+
+    document.getElementById('newCount').textContent = pending;
+    document.getElementById('activeCount').textContent = accepted;
+    document.getElementById('completedCount').textContent = completed;
+    document.getElementById('payTotal').textContent = peso(totalIncome);
+
+    document.getElementById('acceptedIncome').textContent = peso(acceptedIncome);
+    document.getElementById('completedIncome').textContent = peso(completedIncome);
+    document.getElementById('totalIncome').textContent = peso(totalIncome);
+}
+
+function changeStatus(id, status) {
+    const request = requests.find(item => item.id === id);
+    if (!request) return;
+
+    request.status = status;
+    renderRequests();
+
+    if (status === 'accepted') showToast('Job accepted.');
+    if (status === 'completed') showToast('Job marked as done.');
+    if (status === 'declined') showToast('Job declined.');
+    if (status === 'pending') showToast('Request restored.');
+}
+
+function setFilter(filter, button) {
+    currentFilter = filter;
+
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+
+    button.classList.add('active');
+    renderRequests();
+}
+
+function renderServices() {
+    const serviceList = document.getElementById('serviceList');
+    serviceList.innerHTML = '';
+
+    services.forEach((service, index) => {
+        const row = document.createElement('div');
+        row.className = 'service-row';
+
+        row.innerHTML = `
+            <strong>${service.name}</strong>
+            <span>${peso(service.price)}</span>
+            <button class="icon-btn" onclick="removeService(${index})">Remove</button>
+        `;
+
+        serviceList.appendChild(row);
+    });
+}
+
+function addService() {
+    const serviceName = document.getElementById('serviceName');
+    const servicePrice = document.getElementById('servicePrice');
+
+    if (!serviceName.value.trim() || !servicePrice.value.trim()) {
+        showToast('Add service name and price.');
+        return;
+    }
+
+    services.push({
+        name: serviceName.value.trim(),
+        price: Number(servicePrice.value)
+    });
+
+    serviceName.value = '';
+    servicePrice.value = '';
+
+    renderServices();
+    showToast('Service added.');
+}
+
+function removeService(index) {
+    services.splice(index, 1);
+    renderServices();
+    showToast('Service removed.');
+}
+
+function renderSchedule() {
+    const scheduleList = document.getElementById('scheduleList');
+    scheduleList.innerHTML = '';
+
+    const activeJobs = requests.filter(request => request.status === 'accepted');
+
+    if (!activeJobs.length) {
+        scheduleList.innerHTML = '<div class="empty-state" style="display:block;">No active schedule.</div>';
+        return;
+    }
+
+    activeJobs.forEach(job => {
+        const item = document.createElement('div');
+        item.className = 'schedule-item';
+
+        item.innerHTML = `
+            <div class="time-pill">${job.schedule.split(',')[0]}</div>
+            <div>
+                <strong>${job.task}</strong>
+                <span>${job.customer} • ${job.area}</span>
+            </div>
+        `;
+
+        scheduleList.appendChild(item);
+    });
+}
+
+function addSampleRequest() {
+    const samples = [
+        {
+            task: 'Paint one wall only',
+            price: 500,
+            note: 'Only one side of the room needs repainting.'
+        },
+        {
+            task: 'Fix cabinet hinge',
+            price: 250,
+            note: 'The cabinet door is loose and cannot close properly.'
+        },
+        {
+            task: 'Replace light bulb/socket',
+            price: 200,
+            note: 'The old socket is not working anymore.'
+        }
+    ];
+
+    const sample = samples[(sampleCounter - 1) % samples.length];
+
+    requests.unshift({
+        id: Date.now(),
+        customer: 'Sample Customer ' + sampleCounter,
+        area: 'Near you',
+        task: sample.task,
+        schedule: 'Today, 5:00 PM',
+        price: sample.price,
+        status: 'pending',
+        note: sample.note
+    });
+
+    sampleCounter++;
+    renderRequests();
+    showToast('Sample request added.');
+}
+
+function toggleAvailability() {
+    const switchBtn = document.getElementById('availabilitySwitch');
+    const availabilityText = document.getElementById('availabilityText');
+    const openBadge = document.getElementById('openBadge');
+    const sideStatus = document.getElementById('sideStatus');
+
+    switchBtn.classList.toggle('on');
+
+    if (switchBtn.classList.contains('on')) {
+        availabilityText.textContent = 'Available today';
+        openBadge.textContent = 'Open for bookings';
+        openBadge.classList.add('open');
+        sideStatus.textContent = 'Open';
+        showToast('You are now available.');
+    } else {
+        availabilityText.textContent = 'Not available today';
+        openBadge.textContent = 'Closed for bookings';
+        openBadge.classList.remove('open');
+        sideStatus.textContent = 'Closed';
+        showToast('You are now unavailable.');
+    }
+}
+
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+
+renderRequests();
+renderServices();
+renderSchedule();
+</script>
+</body>
+</html>

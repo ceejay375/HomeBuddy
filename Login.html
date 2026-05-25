@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In - HomeBuddy</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#fafafa;
+    min-height:100vh;
+}
+
+.login-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.login-card{
+    width:100%;
+    max-width:500px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+.login-header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.login-header h1{
+    color:#8a4313;
+    margin-bottom:10px;
+}
+
+.login-header p{
+    color:#777;
+}
+
+.account-switch{
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.account-btn{
+    flex:1;
+    border:none;
+    padding:14px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+    background:#eeeeee;
+    transition:.3s;
+}
+
+.account-btn.active{
+    background:#8a4313;
+    color:white;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.form-control{
+    width:100%;
+    height:50px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:0 15px;
+    font-size:15px;
+}
+
+.form-control:focus{
+    outline:none;
+    border-color:#8a4313;
+}
+
+.form-options{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+.forgot-link{
+    color:#8a4313;
+    text-decoration:none;
+}
+
+.sign-btn{
+    width:100%;
+    border:none;
+    height:55px;
+    border-radius:30px;
+    background:#8a4313;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.sign-btn:hover{
+    background:#6f2f09;
+}
+
+.signup-text{
+    margin-top:25px;
+    text-align:center;
+    color:#666;
+}
+
+.signup-text a{
+    color:#8a4313;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+
+
+:root {
+    --hb-brown: #8a4313;
+    --hb-brown-dark: #6f2f09;
+    --hb-cream: #fbfbfa;
+    --hb-muted: #6b7280;
+    --hb-border: #ededed;
+}
+
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+button, a, input, select, textarea { font-family: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid rgba(138, 67, 19, 0.22);
+    outline-offset: 3px;
+}
+img { max-width: 100%; }
+
+.hb-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 20px);
+    background: #111111;
+    color: #ffffff;
+    padding: 13px 18px;
+    border-radius: 999px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 99999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    max-width: min(90vw, 520px);
+    text-align: center;
+}
+.hb-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.hb-no-results {
+    grid-column: 1 / -1;
+    background: #ffffff;
+    border: 1px dashed #d7d2cf;
+    border-radius: 16px;
+    padding: 34px 24px;
+    text-align: center;
+    color: #777777;
+    font-size: 14px;
+}
+.hb-no-results strong { display: block; color: #111111; font-size: 17px; margin-bottom: 6px; }
+
+.hb-floating-home-link {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 30;
+    background: rgba(255,255,255,.92);
+    color: var(--hb-brown);
+    border: 1px solid rgba(138,67,19,.14);
+    box-shadow: 0 10px 24px rgba(0,0,0,.06);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+@media (max-width: 960px) {
+    header {
+        padding: 20px 24px !important;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    header nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px !important;
+    }
+    .auth-actions { gap: 12px !important; }
+    .container { padding-left: 24px !important; padding-right: 24px !important; }
+}
+
+@media (max-width: 720px) {
+    .search-container, .filter-flex-row, .account-switch, .action-links, .card-actions-flex {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    .input-group, .input-group.location, .input-group.services,
+    .select-filter-dropdown, .category-select { width: 100% !important; min-width: 0 !important; }
+    .hero-container { padding-left: 24px !important; padding-right: 24px !important; }
+    h1, .inner-hero h1, .providers-hero h1, .services-hero h1 { font-size: 36px !important; }
+    .section-header-center h2, .pros-header-flex h2, .cta-section h2, .steps-section h2, .value-section h2 { font-size: 30px !important; }
+    .providers-main-grid, .services-main-grid, .services-grid, .workflow-grid, .pros-grid, .steps-four-grid, .value-six-grid, .footer-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .profile-layout-container, .home-profile-layout, .split-flex-container, .testimonial-wrapper {
+        grid-template-columns: 1fr !important;
+        flex-direction: column !important;
+    }
+    .split-left-content, .split-right-graphics, .testimonial-img, .testimonial-content { width: 100% !important; }
+    .testimonial-img { height: 280px !important; }
+}
+
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body>
+
+<main class="login-page">
+
+<div class="login-card">
+
+<a href="HomeBuddyHOMEPAGE.html" style="display:inline-block;margin-bottom:18px;color:#8a4313;font-weight:bold;text-decoration:none;">← Back to Home</a>
+
+<div class="login-header">
+<h1>HomeBuddy</h1>
+<p>Welcome back</p>
+</div>
+
+<div class="account-switch">
+<button class="account-btn active" id="userBtn">
+👤 User
+</button>
+
+<button class="account-btn" id="buddyBtn">
+🛠 Buddy
+</button>
+</div>
+
+<form id="loginForm">
+
+<div class="form-group">
+<label>Email Address</label>
+<input
+type="email"
+class="form-control"
+placeholder="juan@email.com"
+required>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input
+type="password"
+class="form-control"
+placeholder="Enter password"
+required>
+</div>
+
+<div class="form-options">
+
+<label>
+<input type="checkbox">
+Remember me
+</label>
+
+<a href="#" class="forgot-link">
+Forgot password?
+</a>
+
+</div>
+
+<button class="sign-btn">
+Sign In
+</button>
+
+</form>
+
+<p class="signup-text">
+Want to become a Buddy?
+<a href="BeABuddy.html">Register here</a>
+</p>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+let loginType="user";
+
+const userBtn=document.getElementById("userBtn");
+const buddyBtn=document.getElementById("buddyBtn");
+
+const signupText=document.querySelector(".signup-text");
+function refreshSignupText(){
+    if(!signupText) return;
+    signupText.innerHTML = loginType === "buddy"
+        ? 'Want to become a Buddy? <a href="BeABuddy.html">Register here</a>'
+        : 'New to HomeBuddy? <a href="BeABuddy.html">Register</a>';
+}
+refreshSignupText();
+
+userBtn.onclick=function(){
+
+loginType="user";
+
+userBtn.classList.add("active");
+buddyBtn.classList.remove("active");
+refreshSignupText();
+
+}
+
+buddyBtn.onclick=function(){
+
+loginType="buddy";
+
+buddyBtn.classList.add("active");
+userBtn.classList.remove("active");
+refreshSignupText();
+
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+if(loginType==="user"){
+window.location.href="Bookings.html";
+}
+
+if(loginType==="buddy"){
+window.location.href="BuddyDashboard.html";
+}
+
+});
+
+</script>
+
+
+
+<script>
+
+(function () {
+    const pageFile = (location.pathname.split('/').pop() || 'HomeBuddyHOMEPAGE.html').toLowerCase();
+    const categoryMap = {
+        cleaning: 'cleaning', 'home cleaning': 'cleaning', plumbing: 'plumbing', 'repairs & plumbing': 'plumbing',
+        electrical: 'electrical', 'electrical systems': 'electrical', aircon: 'aircon', 'aircon repair': 'aircon', 'aircon & hvac': 'aircon',
+        appliance: 'appliance', 'appliance repair': 'appliance', painting: 'painting', 'painting & renovation': 'painting',
+        pest: 'pest', 'pest control': 'pest', cctv: 'cctv', 'cctv setup': 'cctv', moving: 'moving', 'moving & delivery help': 'moving',
+        carpentry: 'carpentry', 'carpentry & woodwork': 'carpentry', sanitation: 'sanitation'
+    };
+
+    function showToast(message) {
+        let toast = document.querySelector('.hb-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.className = 'hb-toast';
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(window.__hbToastTimer);
+        window.__hbToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    window.showHomeBuddyToast = showToast;
+
+    function normalizeLinks() {
+        const replacements = {
+            'HomeBuddy.htm': 'HomeBuddyHOMEPAGE.html',
+            'HomeBuddy(1).html': 'HomeBuddyHOMEPAGE.html',
+            'Home.html': 'HomeBuddyHOMEPAGE.html',
+            'index.html': 'HomeBuddyHOMEPAGE.html',
+            'services.html': 'Services.html',
+            'Providers(3).html': 'Providers.html',
+            'Services.html': 'Services.html',
+            'HowitWorks(1).html': 'HowitWorks.html',
+            'how-it-works.html': 'HowitWorks.html'
+        };
+        document.querySelectorAll('a[href]').forEach(anchor => {
+            let href = anchor.getAttribute('href');
+            Object.entries(replacements).forEach(([bad, good]) => { href = href.replace(bad, good); });
+            anchor.setAttribute('href', href);
+        });
+    }
+
+    function setupCurrentNavState() {
+        document.querySelectorAll('nav a[href]').forEach(link => {
+            const target = (link.getAttribute('href') || '').split('?')[0].split('#')[0].toLowerCase();
+            if (target && target === pageFile) link.classList.add('active');
+        });
+    }
+
+    function setupPlaceholderLinks() {
+        document.querySelectorAll('a[href="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (event) {
+                const label = (anchor.textContent || '').trim() || 'This link';
+                const key = label.toLowerCase();
+                const category = categoryMap[key];
+                if (category) {
+                    event.preventDefault();
+                    location.href = 'Providers.html?category=' + encodeURIComponent(category);
+                    return;
+                }
+                event.preventDefault();
+                showToast(label + ' page is prepared as a placeholder for the next update.');
+            });
+        });
+    }
+
+    function setupHomeSearch() {
+        const form = document.querySelector('form.search-container');
+        if (!form) return;
+        const locationInput = form.querySelector('input[type="text"]');
+        const serviceSelect = form.querySelector('select');
+        if (locationInput && !locationInput.id) locationInput.id = 'heroLocationInput';
+        if (serviceSelect && !serviceSelect.id) serviceSelect.id = 'heroServiceSelect';
+        form.setAttribute('action', 'Providers.html');
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const params = new URLSearchParams();
+            const service = serviceSelect ? serviceSelect.value : '';
+            const place = locationInput ? locationInput.value.trim() : '';
+            if (service) params.set('category', service);
+            if (place) params.set('location', place);
+            location.href = 'Providers.html' + (params.toString() ? '?' + params.toString() : '');
+        });
+        document.querySelectorAll('.tags-wrapper .tag').forEach(tag => {
+            const key = (tag.textContent || '').trim().toLowerCase();
+            if (categoryMap[key]) tag.href = 'Providers.html?category=' + categoryMap[key];
+        });
+    }
+
+    function setupServicesQueryFilter() {
+        const params = new URLSearchParams(location.search);
+        const category = params.get('category');
+        const query = params.get('q') || params.get('search');
+        const dropdown = document.getElementById('servicesFilterDropdown');
+        const search = document.getElementById('servicesSearchField');
+        if (dropdown && category) {
+            dropdown.value = category.toLowerCase();
+            dropdown.dispatchEvent(new Event('change'));
+        }
+        if (search && query) {
+            search.value = query;
+            search.dispatchEvent(new Event('input'));
+        }
+        if (dropdown || search) {
+            const grid = document.querySelector('.services-main-grid');
+            const refreshEmpty = () => {
+                if (!grid) return;
+                const visible = [...grid.querySelectorAll('.service-showcase-card')].some(card => card.style.display !== 'none');
+                let empty = grid.querySelector('.hb-no-results');
+                if (!visible) {
+                    if (!empty) {
+                        empty = document.createElement('div');
+                        empty.className = 'hb-no-results';
+                        empty.innerHTML = '<strong>No services found</strong>Try another keyword or choose All Categories.';
+                        grid.appendChild(empty);
+                    }
+                } else if (empty) empty.remove();
+            };
+            search && search.addEventListener('input', () => setTimeout(refreshEmpty, 0));
+            dropdown && dropdown.addEventListener('change', () => setTimeout(refreshEmpty, 0));
+            setTimeout(refreshEmpty, 0);
+        }
+    }
+
+    function setupProvidersLocationQuery() {
+        const params = new URLSearchParams(location.search);
+        const place = params.get('location');
+        const search = document.getElementById('directorySearchField');
+        if (place && search) {
+            search.value = place;
+            setTimeout(() => search.dispatchEvent(new Event('input')), 0);
+        }
+    }
+
+    function setupDateInputs() {
+        const today = new Date();
+        const local = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+        document.querySelectorAll('input[type="date"]').forEach(input => {
+            if (!input.min) input.min = local;
+        });
+    }
+
+    function setupEscapeClose() {
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') return;
+            document.querySelectorAll('.modal-overlay.active, .home-modal-overlay.active').forEach(modal => modal.classList.remove('active'));
+        });
+    }
+
+    function saveBookingFromReceipt(prefix) {
+        const get = id => (document.getElementById(prefix + id)?.textContent || '').trim();
+        const booking = {
+            provider: get('provider-name'), service: get('service-title'), date: get('date'), time: get('time'),
+            address: get('address'), payment: get(prefix === 'home-receipt-' ? 'payment' : 'payment-method'), price: get('price'),
+            reference: get('tx-id'), createdAt: new Date().toISOString()
+        };
+        if (!booking.provider || booking.provider === '-') return;
+        const saved = JSON.parse(localStorage.getItem('homebuddyBookings') || '[]');
+        if (!saved.some(item => item.reference === booking.reference)) {
+            saved.unshift(booking);
+            localStorage.setItem('homebuddyBookings', JSON.stringify(saved.slice(0, 20)));
+        }
+    }
+
+    function wrapBookingFunctions() {
+        if (typeof window.processBookingRequest === 'function' && !window.processBookingRequest.__hbWrapped) {
+            const originalProviderBooking = window.processBookingRequest;
+            window.processBookingRequest = function (event) {
+                originalProviderBooking.call(this, event);
+                setTimeout(() => saveBookingFromReceipt('receipt-'), 950);
+            };
+            window.processBookingRequest.__hbWrapped = true;
+        }
+        if (typeof window.processHomeBookingRequest === 'function' && !window.processHomeBookingRequest.__hbWrapped) {
+            const originalHomeBooking = window.processHomeBookingRequest;
+            window.processHomeBookingRequest = function (event) {
+                originalHomeBooking.call(this, event);
+                setTimeout(() => saveBookingFromReceipt('home-receipt-'), 800);
+            };
+            window.processHomeBookingRequest.__hbWrapped = true;
+        }
+    }
+
+    function setupBuddyApplicationSave() {
+        const form = document.getElementById('buddyForm');
+        if (!form) return;
+        form.addEventListener('submit', function () {
+            const selected = [...form.querySelectorAll('input[name="services"]:checked')].map(input => {
+                const label = form.querySelector('label[for="' + input.id + '"]');
+                return label ? label.textContent.trim() : input.id;
+            });
+            if (!selected.length) return;
+            const application = {
+                name: document.getElementById('fullName')?.value.trim() || '',
+                email: document.getElementById('email')?.value.trim() || '',
+                phone: document.getElementById('phone')?.value.trim() || '',
+                city: document.getElementById('city')?.value.trim() || '',
+                services: selected,
+                experience: document.getElementById('experience')?.value || '0',
+                rate: document.getElementById('rate')?.value || '',
+                about: document.getElementById('about')?.value.trim() || '',
+                createdAt: new Date().toISOString()
+            };
+            const saved = JSON.parse(localStorage.getItem('homebuddyApplications') || '[]');
+            saved.unshift(application);
+            localStorage.setItem('homebuddyApplications', JSON.stringify(saved.slice(0, 20)));
+            showToast('Application saved. You can review it on the Buddy Dashboard.');
+        }, true);
+    }
+
+    function setupLoginSession() {
+        const form = document.getElementById('loginForm');
+        if (!form) return;
+        form.addEventListener('submit', function () {
+            const type = document.getElementById('buddyBtn')?.classList.contains('active') ? 'buddy' : 'user';
+            localStorage.setItem('homebuddySession', JSON.stringify({ type, signedInAt: new Date().toISOString() }));
+        }, true);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        normalizeLinks();
+        setupCurrentNavState();
+        setupPlaceholderLinks();
+        setupHomeSearch();
+        setupServicesQueryFilter();
+        setupProvidersLocationQuery();
+        setupDateInputs();
+        setupEscapeClose();
+        setupBuddyApplicationSave();
+        setupLoginSession();
+        setTimeout(wrapBookingFunctions, 0);
+    });
+})();
+</script>
+
+</body>
+</html>

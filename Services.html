@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Services - HomeBuddy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #111111;
+            background-color: #fafafa;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #8a4313;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: #555555;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover, 
+        nav a.active {
+            color: #8a4313;
+            font-weight: 600;
+        }
+
+        .auth-actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .login-btn {
+            color: #555555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .login-btn:hover { 
+            color: #111111; 
+        }
+
+        .buddy-btn {
+            background-color: #8a4313;
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .buddy-btn:hover {
+            background-color: #73350e;
+            transform: translateY(-1px);
+        }
+
+        .services-hero {
+            background-color: #ffffff;
+            padding: 60px 0 40px;
+        }
+
+        .services-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 12px;
+        }
+
+        .services-hero p {
+            font-size: 15px;
+            color: #777777;
+            max-width: 600px;
+        }
+
+        .filter-section {
+            background-color: #ffffff;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .filter-flex-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+
+        .search-wrapper svg {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0a0a0;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background-color: #f9f9f9;
+            border: 1px solid #e8e8e8;
+            padding: 14px 14px 14px 52px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #111111;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #8a4313;
+            background-color: #ffffff;
+        }
+
+        .category-select {
+            background-color: #f9f9f9;
+            border: 1px solid #e8e8e8;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #444444;
+            min-width: 220px;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23444444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .grid-section {
+            padding: 60px 0 100px;
+        }
+
+        .services-main-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-showcase-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #ededed;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        .service-showcase-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(138, 67, 19, 0.06);
+        }
+
+        .card-visual-header {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+            background-color: #eaeaea;
+        }
+
+        .card-visual-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-showcase-card:hover .card-visual-header img {
+            transform: scale(1.04);
+        }
+
+        .floating-icon-badge {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8a4313;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .card-body-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-body-content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 10px;
+        }
+
+        .card-body-content p {
+            font-size: 13.5px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .card-footer-metrics {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 16px;
+            margin-top: auto;
+        }
+
+        .provider-count {
+            font-size: 12px;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+
+        .explore-action-btn {
+            font-size: 13px;
+            font-weight: 600;
+            color: #8a4313;
+            transition: color 0.2s ease;
+        }
+
+        .explore-action-btn:hover {
+            color: #73350e;
+        }
+
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #f0f0f0;
+            padding: 80px 0 40px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2.5fr repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #8a4313;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .footer-brand p {
+            max-width: 300px;
+            line-height: 1.6;
+            font-size: 13.5px;
+        }
+
+        .footer-col h4 {
+            color: #111111;
+            font-weight: 700;
+            margin-bottom: 18px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .footer-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col a {
+            font-size: 13.5px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col a:hover {
+            color: #8a4313;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 30px;
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icon-circle {
+            width: 32px;
+            height: 32px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555555;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .social-icon-circle:hover {
+            background-color: #8a4313;
+            color: #ffffff;
+        }
+
+        @media (max-width: 1024px) {
+            .services-main-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 30px; }
+            nav { display: none; }
+            .auth-actions { gap: 12px; }
+            .buddy-btn { padding: 9px 16px; }
+            .filter-flex-row { flex-direction: column; align-items: stretch; }
+            .category-select { width: 100%; }
+            .services-main-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+            .container { padding: 0 24px; }
+        }
+    
+
+:root {
+    --hb-brown: #8a4313;
+    --hb-brown-dark: #6f2f09;
+    --hb-cream: #fbfbfa;
+    --hb-muted: #6b7280;
+    --hb-border: #ededed;
+}
+
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+button, a, input, select, textarea { font-family: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid rgba(138, 67, 19, 0.22);
+    outline-offset: 3px;
+}
+img { max-width: 100%; }
+
+.hb-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 20px);
+    background: #111111;
+    color: #ffffff;
+    padding: 13px 18px;
+    border-radius: 999px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 99999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    max-width: min(90vw, 520px);
+    text-align: center;
+}
+.hb-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.hb-no-results {
+    grid-column: 1 / -1;
+    background: #ffffff;
+    border: 1px dashed #d7d2cf;
+    border-radius: 16px;
+    padding: 34px 24px;
+    text-align: center;
+    color: #777777;
+    font-size: 14px;
+}
+.hb-no-results strong { display: block; color: #111111; font-size: 17px; margin-bottom: 6px; }
+
+.hb-floating-home-link {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 30;
+    background: rgba(255,255,255,.92);
+    color: var(--hb-brown);
+    border: 1px solid rgba(138,67,19,.14);
+    box-shadow: 0 10px 24px rgba(0,0,0,.06);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+@media (max-width: 960px) {
+    header {
+        padding: 20px 24px !important;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    header nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px !important;
+    }
+    .auth-actions { gap: 12px !important; }
+    .container { padding-left: 24px !important; padding-right: 24px !important; }
+}
+
+@media (max-width: 720px) {
+    .search-container, .filter-flex-row, .account-switch, .action-links, .card-actions-flex {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    .input-group, .input-group.location, .input-group.services,
+    .select-filter-dropdown, .category-select { width: 100% !important; min-width: 0 !important; }
+    .hero-container { padding-left: 24px !important; padding-right: 24px !important; }
+    h1, .inner-hero h1, .providers-hero h1, .services-hero h1 { font-size: 36px !important; }
+    .section-header-center h2, .pros-header-flex h2, .cta-section h2, .steps-section h2, .value-section h2 { font-size: 30px !important; }
+    .providers-main-grid, .services-main-grid, .services-grid, .workflow-grid, .pros-grid, .steps-four-grid, .value-six-grid, .footer-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .profile-layout-container, .home-profile-layout, .split-flex-container, .testimonial-wrapper {
+        grid-template-columns: 1fr !important;
+        flex-direction: column !important;
+    }
+    .split-left-content, .split-right-graphics, .testimonial-img, .testimonial-content { width: 100% !important; }
+    .testimonial-img { height: 280px !important; }
+}
+
+    
+
+
+:root {
+    --hb-modern-brown: #8a4313;
+    --hb-modern-brown-2: #b45309;
+    --hb-modern-dark: #16110d;
+    --hb-modern-soft: #fff7ed;
+    --hb-modern-line: rgba(138, 67, 19, 0.12);
+    --hb-modern-shadow: 0 22px 60px rgba(31, 19, 10, 0.10);
+    --hb-modern-card-shadow: 0 16px 45px rgba(31, 19, 10, 0.075);
+}
+
+body {
+    background:
+        radial-gradient(circle at top left, rgba(244,196,103,0.16), transparent 28rem),
+        radial-gradient(circle at 90% 15%, rgba(138,67,19,0.08), transparent 25rem),
+        linear-gradient(180deg, #fffdf9 0%, #fafafa 42%, #ffffff 100%);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(138,67,19,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(138,67,19,0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), transparent 70%);
+}
+
+header {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(255,255,255,0.82) !important;
+    box-shadow: 0 1px 0 rgba(138,67,19,0.06);
+    transition: padding .25s ease, box-shadow .25s ease, background-color .25s ease, transform .25s ease;
+}
+
+header.hb-scrolled {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+    background: rgba(255,255,255,0.94) !important;
+    box-shadow: 0 14px 35px rgba(31,19,10,0.08);
+}
+
+.logo {
+    position: relative;
+    letter-spacing: -0.02em;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 32px;
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--hb-modern-brown), #f4c467);
+    transform: scaleX(.75);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+
+.logo:hover::after { transform: scaleX(1); }
+
+nav a {
+    position: relative;
+    padding: 8px 0;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 99px;
+    background: var(--hb-modern-brown);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .25s ease;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.buddy-btn,
+.view-profile-action-btn,
+.explore-action-btn,
+.login-btn,
+.back-link,
+.social-icon-circle {
+    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, color .22s ease, border-color .22s ease !important;
+}
+
+.buddy-btn:hover,
+.view-profile-action-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 24px rgba(138,67,19,0.20);
+}
+
+.providers-hero,
+.services-hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: 74px !important;
+    padding-bottom: 54px !important;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.94), rgba(255,247,237,0.94)),
+        radial-gradient(circle at 78% 10%, rgba(244,196,103,0.45), transparent 20rem) !important;
+}
+
+.providers-hero::before,
+.services-hero::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: -110px;
+    top: -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(138,67,19,0.16), transparent 68%);
+    animation: hbFloatBlob 7s ease-in-out infinite alternate;
+}
+
+.providers-hero::after,
+.services-hero::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    left: 8%;
+    bottom: -100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,196,103,0.22), transparent 70%);
+    animation: hbFloatBlob 9s ease-in-out infinite alternate-reverse;
+}
+
+.providers-hero .container,
+.services-hero .container,
+.filter-section .container,
+.grid-section .container,
+footer .container {
+    position: relative;
+    z-index: 1;
+}
+
+.providers-hero h1,
+.services-hero h1 {
+    letter-spacing: -0.035em;
+    font-size: clamp(38px, 5vw, 58px) !important;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #111111 0%, #7c2d12 82%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+
+.providers-hero p,
+.services-hero p {
+    font-size: 16px !important;
+    line-height: 1.75;
+}
+
+.filter-section {
+    background: rgba(255,255,255,0.72) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.search-input,
+.select-filter-dropdown,
+.category-select,
+.form-control {
+    border-radius: 14px !important;
+    background: rgba(255,255,255,0.86) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 8px 22px rgba(31,19,10,0.035);
+}
+
+.search-input:focus,
+.select-filter-dropdown:focus,
+.category-select:focus,
+.form-control:focus {
+    box-shadow: 0 0 0 4px rgba(138,67,19,0.10), 0 14px 28px rgba(31,19,10,0.06);
+    transform: translateY(-1px);
+}
+
+.providers-main-grid,
+.services-main-grid {
+    align-items: stretch;
+}
+
+.provider-profile-card,
+.service-showcase-card,
+.detailed-card,
+.booking-sidebar,
+.receipt-card {
+    border-color: rgba(138,67,19,0.10) !important;
+    box-shadow: var(--hb-modern-card-shadow) !important;
+}
+
+.provider-profile-card,
+.service-showcase-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.provider-profile-card::before,
+.service-showcase-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,247,237,0.42));
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+
+.provider-profile-card::after,
+.service-showcase-card::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -2;
+    background: linear-gradient(135deg, rgba(244,196,103,0.9), rgba(138,67,19,0.18), transparent 55%);
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+
+.provider-profile-card:hover,
+.service-showcase-card:hover {
+    transform: translateY(-9px) !important;
+    box-shadow: var(--hb-modern-shadow) !important;
+}
+
+.provider-profile-card:hover::before,
+.provider-profile-card:hover::after,
+.service-showcase-card:hover::before,
+.service-showcase-card:hover::after {
+    opacity: 1;
+}
+
+.profile-avatar-wrapper img,
+.big-avatar,
+.pro-avatar {
+    box-shadow: 0 10px 26px rgba(31,19,10,0.12);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.provider-profile-card:hover .profile-avatar-wrapper img,
+.detailed-card:hover .big-avatar {
+    transform: scale(1.06) rotate(-1deg);
+    box-shadow: 0 16px 34px rgba(138,67,19,0.20);
+}
+
+.skill-chip,
+.floating-icon-badge,
+.provider-count,
+.badge-status,
+.radio-tile,
+.provider-payment-tab {
+    transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.skill-chip:hover,
+.floating-icon-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(31,19,10,0.08);
+}
+
+.card-visual-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(22,17,13,0.28), transparent 65%);
+    opacity: .75;
+    transition: opacity .35s ease;
+}
+
+.service-showcase-card:hover .card-visual-header::after { opacity: .35; }
+
+.floating-icon-badge {
+    z-index: 2;
+    border: 1px solid rgba(255,255,255,0.70);
+    box-shadow: 0 10px 24px rgba(31,19,10,0.12);
+}
+
+.card-body-content h3,
+.identity-text-box h3 {
+    letter-spacing: -0.01em;
+}
+
+.explore-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.explore-action-btn:hover {
+    transform: translateX(4px);
+}
+
+.card-metrics-row,
+.card-footer-metrics,
+.receipt-divider {
+    border-color: rgba(138,67,19,0.10) !important;
+}
+
+.modal-overlay,
+.home-modal-overlay {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+.receipt-card,
+.home-receipt-card {
+    animation: hbPop .32s ease both;
+}
+
+footer {
+    background: linear-gradient(180deg, #ffffff 0%, #fffaf3 100%) !important;
+}
+
+.social-icon-circle:hover {
+    transform: translateY(-3px) rotate(-2deg);
+}
+
+.hb-reveal {
+    opacity: 0;
+    transform: translateY(30px) scale(.985);
+    transition: opacity .72s cubic-bezier(.16,1,.3,1), transform .72s cubic-bezier(.16,1,.3,1);
+    transition-delay: var(--hb-delay, 0ms);
+}
+
+.hb-reveal.hb-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@keyframes hbFloatBlob {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to { transform: translate3d(-22px, 18px, 0) scale(1.08); }
+}
+
+@keyframes hbPop {
+    from { opacity: 0; transform: scale(.94) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+    .hb-reveal { opacity: 1 !important; transform: none !important; }
+}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="HomeBuddyHOMEPAGE.html" class="logo">HomeBuddy</a>
+        <nav>
+            <a href="Services.html" class="active">Services</a>
+            <a href="Providers.html">Providers</a>
+            <a href="HowitWorks.html">How It Works</a>
+        </nav>
+        <div class="auth-actions" id="authActionsContainer">
+            <!-- Logged Out State (Default) -->
+            <div id="loggedOutLinks" style="display: flex; align-items: center; gap: 24px;">
+                <a href="Login.html" class="login-btn">Log In</a>
+                <a href="BeABuddy.html" class="buddy-btn">Be a Buddy</a>
+            </div>
+
+            <!-- Logged In State (Hidden by default) -->
+            <div id="loggedInLinks" style="display: flex; align-items: center; gap: 24px; display: none;">
+                <a href="Bookings.html" class="login-btn">My Bookings</a>
+                <a href="#" class="buddy-btn" onclick="handleLogout(event)">Log Out</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="services-hero">
+        <div class="container">
+            <h1>All Services</h1>
+            <p>Browse our complete range of home services available across the Philippines</p>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-flex-row">
+                <div class="search-wrapper">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="servicesSearchField" class="search-input" placeholder="Search services...">
+                </div>
+                <select class="category-select" id="servicesFilterDropdown">
+                    <option value="all">All Categories</option>
+                    <option value="cleaning">Cleaning</option>
+                    <option value="plumbing">Repairs & Plumbing</option>
+                    <option value="electrical">Electrical Systems</option>
+                    <option value="aircon">Aircon & HVAC</option>
+                    <option value="appliance">Appliance Repair</option>
+                    <option value="painting">Painting & Renovation</option>
+                    <option value="pest">Pest Control</option>
+                    <option value="cctv">CCTV Setup</option>
+                    <option value="moving">Moving & Delivery Help</option>
+                    <option value="sanitation">Sanitation</option>
+                    <option value="carpentry">Carpentry & Woodwork</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid-section">
+        <div class="container">
+            <div class="services-main-grid" id="servicesGridTarget">
+                
+                <div class="service-showcase-card" data-category="cleaning">
+                    <div class="card-visual-header">
+                        <img src="https://happyhousekeepers.com.ph/wp-content/uploads/2023/12/Our-Janitorial-Services-_1.jpg" alt="Home Cleaning">
+                        <div class="floating-icon-badge">✦</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Cleaning</h3>
+                        <p>Deep home cleaning, condo disinfection, and premium housekeeping packages.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">842 providers</span>
+                            <a href="Providers.html?category=cleaning" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-showcase-card" data-category="plumbing">
+                    <div class="card-visual-header">
+                        <img src="https://tuberoexperts.com/wp-content/uploads/2025/06/3-4-1024x683.png" alt="Plumbing Service">
+                        <div class="floating-icon-badge">🔧</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Repairs & Plumbing</h3>
+                        <p>Fixing leaks, broken pipe fittings, unclogging master pipelines, and handyman fixes.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">519 providers</span>
+                            <a href="Providers.html?category=plumbing" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-showcase-card" data-category="electrical">
+                    <div class="card-visual-header">
+                        <img src="https://www.yushi.co.th/img_product/gallery/158-681-4460.webp" alt="Electrical Work">
+                        <div class="floating-icon-badge">⚡</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Electrical Systems</h3>
+                        <p>Breaker repairs, socket installations, wiring adjustments, and custom light setups.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">384 providers</span>
+                            <a href="Providers.html?category=electrical" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-showcase-card" data-category="aircon">
+                    <div class="card-visual-header">
+                        <img src="https://www.frsevilla.com/wp-content/uploads/2023/07/air-conditioner-service-indoors-air-conditioner-cleaning-technician-he-opened-front-cover-took-out-filters-washed-it-he-uniform-wearing-rubber-mask-1.jpg" alt="Aircon Maintenance">
+                        <div class="floating-icon-badge">❄</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Aircon & HVAC</h3>
+                        <p>Aircon installation, standard pressure washing cleaning, split-type repairs, and freon top-ups.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">634 providers</span>
+                            <a href="Providers.html?category=aircon" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-showcase-card" data-category="appliance">
+                    <div class="card-visual-header">
+                        <img src="https://cdn.teko.ph/public/site/teko-washing-machine-repair.jpg" alt="Appliance Repair">
+                        <div class="floating-icon-badge">▣</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Appliance Repair</h3>
+                        <p>Repair and structural diagnostics for refrigerators, automatic washing machines, ovens, and stoves.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">523 providers</span>
+                            <a href="Providers.html?category=appliance" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-showcase-card" data-category="painting">
+                    <div class="card-visual-header">
+                        <img src="https://images.squarespace-cdn.com/content/v1/6020a56bb0d4d9022048c43f/53cc0805-8b99-4590-bcbb-5f61a9b617a8/3.jpg" alt="Painting Renovation">
+                        <div class="floating-icon-badge">◌</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Painting & Renovation</h3>
+                        <p>Interior and exterior room wall painting, weather protection coats, and surface scraping setups.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">412 providers</span>
+                            <a href="Providers.html?category=painting" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-showcase-card" data-category="pest">
+                    <div class="card-visual-header">
+                        <img src="https://www.pest-ex.com.ph/wp-content/uploads/2025/04/pest-control-services-manila-pestex-682x1024.jpeg" alt="Pest Control">
+                        <div class="floating-icon-badge">☣</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Pest Control</h3>
+                        <p>Comprehensive home structural gel treatments, rat prevention arrays, and professional misting.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">295 providers</span>
+                            <a href="Providers.html?category=pest" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-showcase-card" data-category="cctv">
+                    <div class="card-visual-header">
+                        <img src="https://zanortech.com/wp-content/uploads/2024/02/cctv-installation-maintenance-in-dipolog-city-philippines-str.jpg" alt="CCTV System Installer">
+                        <div class="floating-icon-badge">📷</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>CCTV Setup</h3>
+                        <p>Installation of smart home DVR security arrays, network configurations, and smart door locks.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">187 providers</span>
+                            <a href="Providers.html?category=cctv" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-showcase-card" data-category="moving">
+                    <div class="card-visual-header">
+                        <img src="https://cdn.prod.website-files.com/60b79756373c0b68f87c1c9a/6333f3a4f54c890fe4f521a6_Move%20Heavy%20Objects%20Up%20and%20Down%20Stairs.webp" alt="Moving Help">
+                        <div class="floating-icon-badge">▤</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Moving & Delivery Help</h3>
+                        <p>Lipat-bahay support, heavy furniture lifting assistance, and safe transport for fragile appliances.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">615 providers</span>
+                            <a href="Providers.html?category=moving" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+        <div class="service-showcase-card" data-category="carpentry">
+            <div class="card-visual-header">
+                <img src="https://images.squarespace-cdn.com/content/v1/6020a56bb0d4d9022048c43f/53cc0805-8b99-4590-bcbb-5f61a9b617a8/3.jpg" alt="Carpentry Services">
+                <div class="floating-icon-badge">🔨</div>
+            </div>
+            <div class="card-body-content">
+                <h3>Carpentry & Woodwork</h3>
+                <p>Custom furniture assembly, cabinet repairs, door alignment, and precision wooden craftsmanship.</p>
+                <div class="card-footer-metrics">
+                    <span class="provider-count">314 providers</span>
+                    <a href="Providers.html?category=carpentry" class="explore-action-btn">Explore &rarr;</a>
+                </div>
+            </div>
+        </div>
+        
+                <div class="service-showcase-card" data-category="sanitation">
+                    <div class="card-visual-header">
+                        <img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=600&q=80" alt="Sanitation Services">
+                        <div class="floating-icon-badge">🛡️</div>
+                    </div>
+                    <div class="card-body-content">
+                        <h3>Sanitation</h3>
+                        <p>Hospital-grade house fogging misting treatments, deep antibacterial room sterilization sweeps.</p>
+                        <div class="card-footer-metrics">
+                            <span class="provider-count">210 providers</span>
+                            <a href="Providers.html?category=sanitation" class="explore-action-btn">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>HomeBuddy</h3>
+                    <p>Your reliable on-demand platform matching trusted local neighborhood experts with your immediate household repair jobs.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="Services.html">Cleaning</a></li>
+                        <li><a href="Services.html">Repairs & Plumbing</a></li>
+                        <li><a href="Services.html">Electrical Systems</a></li>
+                        <li><a href="Services.html">Pest Control</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="Providers.html">Our Providers</a></li>
+                        <li><a href="BeABuddy.html">Become a Provider</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 HomeBuddy. All rights reserved.</div>
+                <div class="social-links">
+                    <a href="#" class="social-icon-circle">f</a>
+                    <a href="#" class="social-icon-circle">i</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const searchField = document.getElementById("servicesSearchField");
+            const filterDropdown = document.getElementById("servicesFilterDropdown");
+            const showcaseCards = document.querySelectorAll(".service-showcase-card");
+
+            function executeServicesFilter() {
+                const searchVal = searchField.value.toLowerCase().trim();
+                const dropdownVal = filterDropdown.value.toLowerCase();
+
+                showcaseCards.forEach(card => {
+                    const cardCategory = card.getAttribute("data-category").toLowerCase();
+                    const cardTitle = card.querySelector("h3").innerText.toLowerCase();
+                    const cardDesc = card.querySelector("p").innerText.toLowerCase();
+
+                    const matchesSearch = cardTitle.includes(searchVal) || cardDesc.includes(searchVal);
+                    const matchesDropdown = (dropdownVal === "all" || cardCategory === dropdownVal);
+
+                    if (matchesSearch && matchesDropdown) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+
+            searchField.addEventListener("input", executeServicesFilter);
+            filterDropdown.addEventListener("change", executeServicesFilter);
+        });
+    </script>
+
+
+<script>
+
+(function () {
+    const pageFile = (location.pathname.split('/').pop() || 'HomeBuddyHOMEPAGE.html').toLowerCase();
+    const categoryMap = {
+        cleaning: 'cleaning', 'home cleaning': 'cleaning', plumbing: 'plumbing', 'repairs & plumbing': 'plumbing',
+        electrical: 'electrical', 'electrical systems': 'electrical', aircon: 'aircon', 'aircon repair': 'aircon', 'aircon & hvac': 'aircon',
+        appliance: 'appliance', 'appliance repair': 'appliance', painting: 'painting', 'painting & renovation': 'painting',
+        pest: 'pest', 'pest control': 'pest', cctv: 'cctv', 'cctv setup': 'cctv', moving: 'moving', 'moving & delivery help': 'moving',
+        carpentry: 'carpentry', 'carpentry & woodwork': 'carpentry', sanitation: 'sanitation'
+    };
+
+    function showToast(message) {
+        let toast = document.querySelector('.hb-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.className = 'hb-toast';
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(window.__hbToastTimer);
+        window.__hbToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    window.showHomeBuddyToast = showToast;
+
+    function normalizeLinks() {
+        const replacements = {
+            'HomeBuddy.htm': 'HomeBuddyHOMEPAGE.html',
+            'HomeBuddy(1).html': 'HomeBuddyHOMEPAGE.html',
+            'Home.html': 'HomeBuddyHOMEPAGE.html',
+            'index.html': 'HomeBuddyHOMEPAGE.html',
+            'services.html': 'Services.html',
+            'Providers(3).html': 'Providers.html',
+            'Services.html': 'Services.html',
+            'HowitWorks(1).html': 'HowitWorks.html',
+            'how-it-works.html': 'HowitWorks.html'
+        };
+        document.querySelectorAll('a[href]').forEach(anchor => {
+            let href = anchor.getAttribute('href');
+            Object.entries(replacements).forEach(([bad, good]) => { href = href.replace(bad, good); });
+            anchor.setAttribute('href', href);
+        });
+    }
+
+    function setupCurrentNavState() {
+        document.querySelectorAll('nav a[href]').forEach(link => {
+            const target = (link.getAttribute('href') || '').split('?')[0].split('#')[0].toLowerCase();
+            if (target && target === pageFile) link.classList.add('active');
+        });
+    }
+
+    function setupPlaceholderLinks() {
+        document.querySelectorAll('a[href="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (event) {
+                const label = (anchor.textContent || '').trim() || 'This link';
+                const key = label.toLowerCase();
+                const category = categoryMap[key];
+                if (category) {
+                    event.preventDefault();
+                    location.href = 'Providers.html?category=' + encodeURIComponent(category);
+                    return;
+                }
+                event.preventDefault();
+                showToast(label + ' page is prepared as a placeholder for the next update.');
+            });
+        });
+    }
+
+    function setupHomeSearch() {
+        const form = document.querySelector('form.search-container');
+        if (!form) return;
+        const locationInput = form.querySelector('input[type="text"]');
+        const serviceSelect = form.querySelector('select');
+        if (locationInput && !locationInput.id) locationInput.id = 'heroLocationInput';
+        if (serviceSelect && !serviceSelect.id) serviceSelect.id = 'heroServiceSelect';
+        form.setAttribute('action', 'Providers.html');
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const params = new URLSearchParams();
+            const service = serviceSelect ? serviceSelect.value : '';
+            const place = locationInput ? locationInput.value.trim() : '';
+            if (service) params.set('category', service);
+            if (place) params.set('location', place);
+            location.href = 'Providers.html' + (params.toString() ? '?' + params.toString() : '');
+        });
+        document.querySelectorAll('.tags-wrapper .tag').forEach(tag => {
+            const key = (tag.textContent || '').trim().toLowerCase();
+            if (categoryMap[key]) tag.href = 'Providers.html?category=' + categoryMap[key];
+        });
+    }
+
+    function setupServicesQueryFilter() {
+        const params = new URLSearchParams(location.search);
+        const category = params.get('category');
+        const query = params.get('q') || params.get('search');
+        const dropdown = document.getElementById('servicesFilterDropdown');
+        const search = document.getElementById('servicesSearchField');
+        if (dropdown && category) {
+            dropdown.value = category.toLowerCase();
+            dropdown.dispatchEvent(new Event('change'));
+        }
+        if (search && query) {
+            search.value = query;
+            search.dispatchEvent(new Event('input'));
+        }
+        if (dropdown || search) {
+            const grid = document.querySelector('.services-main-grid');
+            const refreshEmpty = () => {
+                if (!grid) return;
+                const visible = [...grid.querySelectorAll('.service-showcase-card')].some(card => card.style.display !== 'none');
+                let empty = grid.querySelector('.hb-no-results');
+                if (!visible) {
+                    if (!empty) {
+                        empty = document.createElement('div');
+                        empty.className = 'hb-no-results';
+                        empty.innerHTML = '<strong>No services found</strong>Try another keyword or choose All Categories.';
+                        grid.appendChild(empty);
+                    }
+                } else if (empty) empty.remove();
+            };
+            search && search.addEventListener('input', () => setTimeout(refreshEmpty, 0));
+            dropdown && dropdown.addEventListener('change', () => setTimeout(refreshEmpty, 0));
+            setTimeout(refreshEmpty, 0);
+        }
+    }
+
+    function setupProvidersLocationQuery() {
+        const params = new URLSearchParams(location.search);
+        const place = params.get('location');
+        const search = document.getElementById('directorySearchField');
+        if (place && search) {
+            search.value = place;
+            setTimeout(() => search.dispatchEvent(new Event('input')), 0);
+        }
+    }
+
+    function setupDateInputs() {
+        const today = new Date();
+        const local = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+        document.querySelectorAll('input[type="date"]').forEach(input => {
+            if (!input.min) input.min = local;
+        });
+    }
+
+    function setupEscapeClose() {
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') return;
+            document.querySelectorAll('.modal-overlay.active, .home-modal-overlay.active').forEach(modal => modal.classList.remove('active'));
+        });
+    }
+
+    function saveBookingFromReceipt(prefix) {
+        const get = id => (document.getElementById(prefix + id)?.textContent || '').trim();
+        const booking = {
+            provider: get('provider-name'), service: get('service-title'), date: get('date'), time: get('time'),
+            address: get('address'), payment: get(prefix === 'home-receipt-' ? 'payment' : 'payment-method'), price: get('price'),
+            reference: get('tx-id'), createdAt: new Date().toISOString()
+        };
+        if (!booking.provider || booking.provider === '-') return;
+        const saved = JSON.parse(localStorage.getItem('homebuddyBookings') || '[]');
+        if (!saved.some(item => item.reference === booking.reference)) {
+            saved.unshift(booking);
+            localStorage.setItem('homebuddyBookings', JSON.stringify(saved.slice(0, 20)));
+        }
+    }
+
+    function wrapBookingFunctions() {
+        if (typeof window.processBookingRequest === 'function' && !window.processBookingRequest.__hbWrapped) {
+            const originalProviderBooking = window.processBookingRequest;
+            window.processBookingRequest = function (event) {
+                originalProviderBooking.call(this, event);
+                setTimeout(() => saveBookingFromReceipt('receipt-'), 950);
+            };
+            window.processBookingRequest.__hbWrapped = true;
+        }
+        if (typeof window.processHomeBookingRequest === 'function' && !window.processHomeBookingRequest.__hbWrapped) {
+            const originalHomeBooking = window.processHomeBookingRequest;
+            window.processHomeBookingRequest = function (event) {
+                originalHomeBooking.call(this, event);
+                setTimeout(() => saveBookingFromReceipt('home-receipt-'), 800);
+            };
+            window.processHomeBookingRequest.__hbWrapped = true;
+        }
+    }
+
+    function setupBuddyApplicationSave() {
+        const form = document.getElementById('buddyForm');
+        if (!form) return;
+        form.addEventListener('submit', function () {
+            const selected = [...form.querySelectorAll('input[name="services"]:checked')].map(input => {
+                const label = form.querySelector('label[for="' + input.id + '"]');
+                return label ? label.textContent.trim() : input.id;
+            });
+            if (!selected.length) return;
+            const application = {
+                name: document.getElementById('fullName')?.value.trim() || '',
+                email: document.getElementById('email')?.value.trim() || '',
+                phone: document.getElementById('phone')?.value.trim() || '',
+                city: document.getElementById('city')?.value.trim() || '',
+                services: selected,
+                experience: document.getElementById('experience')?.value || '0',
+                rate: document.getElementById('rate')?.value || '',
+                about: document.getElementById('about')?.value.trim() || '',
+                createdAt: new Date().toISOString()
+            };
+            const saved = JSON.parse(localStorage.getItem('homebuddyApplications') || '[]');
+            saved.unshift(application);
+            localStorage.setItem('homebuddyApplications', JSON.stringify(saved.slice(0, 20)));
+            showToast('Application saved. You can review it on the Buddy Dashboard.');
+        }, true);
+    }
+
+    function setupLoginSession() {
+        const form = document.getElementById('loginForm');
+        if (!form) return;
+        form.addEventListener('submit', function () {
+            const type = document.getElementById('buddyBtn')?.classList.contains('active') ? 'buddy' : 'user';
+            localStorage.setItem('homebuddySession', JSON.stringify({ type, signedInAt: new Date().toISOString() }));
+        }, true);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        normalizeLinks();
+        setupCurrentNavState();
+        setupPlaceholderLinks();
+        setupHomeSearch();
+        setupServicesQueryFilter();
+        setupProvidersLocationQuery();
+        setupDateInputs();
+        setupEscapeClose();
+        setupBuddyApplicationSave();
+        setupLoginSession();
+        setTimeout(wrapBookingFunctions, 0);
+    });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    updateNavbarSessionState();
+});
+
+function getHomeBuddySessionType() {
+    try {
+        const session = JSON.parse(localStorage.getItem("homebuddySession") || "null");
+        return session && session.type ? session.type : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+function updateNavbarSessionState() {
+    const loggedOutGroup = document.getElementById("loggedOutLinks");
+    const loggedInGroup = document.getElementById("loggedInLinks");
+    const sessionType = getHomeBuddySessionType();
+    const dashboardLink = loggedInGroup ? loggedInGroup.querySelector("a.login-btn") : null;
+
+    if (sessionType) {
+        if (loggedOutGroup) loggedOutGroup.style.setProperty("display", "none", "important");
+        if (loggedInGroup) loggedInGroup.style.setProperty("display", "flex", "important");
+        if (dashboardLink) {
+            dashboardLink.href = sessionType === "buddy" ? "BuddyDashboard.html" : "Bookings.html";
+            dashboardLink.textContent = sessionType === "buddy" ? "Buddy Dashboard" : "My Bookings";
+        }
+    } else {
+        if (loggedOutGroup) loggedOutGroup.style.setProperty("display", "flex", "important");
+        if (loggedInGroup) loggedInGroup.style.setProperty("display", "none", "important");
+    }
+}
+
+function handleLogout(event) {
+    event.preventDefault();
+    localStorage.removeItem("homebuddySession");
+    if (window.showHomeBuddyToast) window.showHomeBuddyToast("Logged out successfully.");
+    updateNavbarSessionState();
+    window.location.href = "HomeBuddyHOMEPAGE.html";
+}
+</script>
+
+<script>
+
+(function () {
+    function setHeaderScrollState() {
+        const header = document.querySelector('header');
+        if (!header) return;
+        header.classList.toggle('hb-scrolled', window.scrollY > 12);
+    }
+
+    function prepareRevealElement(el, index) {
+        if (!el || el.classList.contains('hb-reveal')) return;
+        el.classList.add('hb-reveal');
+        el.style.setProperty('--hb-delay', `${Math.min(index * 55, 420)}ms`);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            el.classList.add('hb-visible');
+        }
+    }
+
+    function setupRevealAnimations() {
+        const selectors = [
+            '.providers-hero .container',
+            '.services-hero .container',
+            '.filter-section .container',
+            '.provider-profile-card',
+            '.service-showcase-card',
+            '.detailed-card',
+            '.booking-sidebar',
+            '.profile-layout-container',
+            '.receipt-card',
+            'footer .container'
+        ];
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('hb-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.14, rootMargin: '0px 0px -45px 0px' });
+
+        function scan() {
+            document.querySelectorAll(selectors.join(',')).forEach((el, index) => {
+                prepareRevealElement(el, index);
+                observer.observe(el);
+            });
+        }
+
+        scan();
+
+        const mutationObserver = new MutationObserver(() => scan());
+        mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    function setupMagneticButtons() {
+        const buttons = document.querySelectorAll('.buddy-btn, .view-profile-action-btn, .explore-action-btn, .login-btn');
+        buttons.forEach((btn) => {
+            btn.addEventListener('mousemove', (event) => {
+                const rect = btn.getBoundingClientRect();
+                const x = (event.clientX - rect.left - rect.width / 2) / 18;
+                const y = (event.clientY - rect.top - rect.height / 2) / 18;
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+    }
+
+    function setupCardTilt() {
+        const cardSelectors = '.provider-profile-card, .service-showcase-card';
+        document.addEventListener('mousemove', (event) => {
+            const card = event.target.closest(cardSelectors);
+            if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const rect = card.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            const rotateY = ((x / rect.width) - 0.5) * 4;
+            const rotateX = ((0.5 - y / rect.height)) * 4;
+            card.style.transform = `translateY(-9px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+        document.addEventListener('mouseleave', (event) => {
+            const card = event.target.closest ? event.target.closest(cardSelectors) : null;
+            if (card) card.style.transform = '';
+        }, true);
+        document.addEventListener('mouseout', (event) => {
+            const card = event.target.closest ? event.target.closest(cardSelectors) : null;
+            if (card && !card.contains(event.relatedTarget)) card.style.transform = '';
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        setHeaderScrollState();
+        setupRevealAnimations();
+        setupMagneticButtons();
+        setupCardTilt();
+        window.addEventListener('scroll', setHeaderScrollState, { passive: true });
+    });
+})();
+</script>
+
+</body>
+</html>

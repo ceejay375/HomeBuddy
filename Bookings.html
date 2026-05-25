@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - HomeBuddy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --brown: #8a4313;
+            --brown-dark: #6f2f09;
+            --cream: #fbfbfa;
+            --muted: #6b7280;
+            --border: #ededed;
+            --dark: #171513;
+            --green: #059669;
+            --amber: #f59e0b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #111111;
+            background: #fafafa;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: box-shadow 0.25s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--brown);
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: #555555;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--brown);
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 100%;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--brown);
+        }
+
+        .auth-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .login-btn {
+            color: #555555;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .buddy-btn {
+            background-color: var(--brown);
+            color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .buddy-btn:hover {
+            background-color: var(--brown-dark);
+            transform: translateY(-2px);
+        }
+
+        .bookings-hero {
+            background: #ffffff;
+            padding: 58px 0 34px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .hero-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--brown);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-text p {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 620px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .outline-btn,
+        .solid-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 999px;
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .solid-btn {
+            border: 1px solid var(--brown);
+            background: var(--brown);
+            color: #ffffff;
+        }
+
+        .outline-btn {
+            border: 1px solid #ddd8d4;
+            background: #ffffff;
+            color: #333333;
+        }
+
+        .solid-btn:hover,
+        .outline-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .dashboard-section {
+            padding: 36px 0 90px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .summary-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.025);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 42px rgba(0,0,0,0.06);
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 8px;
+        }
+
+        .summary-value {
+            font-family: 'Playfair Display', serif;
+            color: #111111;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .toolbar {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.025);
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-box input,
+        .toolbar select {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #eeeeee;
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 0 14px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .search-box input {
+            padding-left: 42px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 15px;
+        }
+
+        .search-box input:focus,
+        .toolbar select:focus {
+            background: #ffffff;
+            border-color: var(--brown);
+        }
+
+        .toolbar select {
+            max-width: 190px;
+            cursor: pointer;
+        }
+
+        .bookings-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .booking-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr auto;
+            gap: 22px;
+            align-items: center;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.025);
+            animation: fadeUp 0.55s ease both;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 46px rgba(0,0,0,0.07);
+            border-color: rgba(138, 67, 19, 0.22);
+        }
+
+        .provider-line {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .avatar-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: #fdf6ee;
+            color: var(--brown);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .provider-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: #111111;
+        }
+
+        .service-name {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .booking-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .mini-pill {
+            background: #f5f5f3;
+            color: #555555;
+            border: 1px solid #eeeeee;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .booking-details {
+            display: grid;
+            gap: 8px;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .detail-label {
+            color: #9ca3af;
+            min-width: 70px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            padding-top: 2px;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: #333333;
+        }
+
+        .booking-side {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px;
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: #ecfdf5;
+            color: var(--green);
+        }
+
+        .status-badge.pending {
+            background: #fffbeb;
+            color: #b45309;
+        }
+
+        .status-badge.completed {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .price {
+            font-family: 'Playfair Display', serif;
+            color: var(--brown);
+            font-weight: 700;
+            font-size: 26px;
+            white-space: nowrap;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .small-btn {
+            border: 1px solid #e8e8e8;
+            background: #ffffff;
+            color: #333333;
+            padding: 9px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 12px;
+            transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .small-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--brown);
+            color: var(--brown);
+        }
+
+        .small-btn.danger:hover {
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+
+        .empty-state {
+            background: #ffffff;
+            border: 1px dashed #d7d2cf;
+            border-radius: 24px;
+            padding: 58px 24px;
+            text-align: center;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.025);
+        }
+
+        .empty-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #fdf6ee;
+            color: var(--brown);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .empty-state h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 480px;
+            margin: 0 auto 22px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            background: #111111;
+            color: #ffffff;
+            padding: 13px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 999;
+            box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 30px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.20);
+            transform: scale(0.96);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .modal-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 980px) {
+            header {
+                padding: 18px 30px;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-flex {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .booking-card {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-side {
+                text-align: left;
+                align-items: flex-start;
+            }
+
+            .card-actions {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .container {
+                padding: 0 22px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toolbar select {
+                max-width: 100%;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .bookings-hero {
+                padding-top: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="HomeBuddyHOMEPAGE.html" class="logo">HomeBuddy</a>
+        <nav>
+            <a href="Services.html">Services</a>
+            <a href="Providers.html">Providers</a>
+            <a href="HowitWorks.html">How It Works</a>
+            <a href="Bookings.html" class="active">My Bookings</a>
+        </nav>
+
+        <div class="auth-actions">
+            <a href="HomeBuddyHOMEPAGE.html" class="login-btn">Home</a>
+            <button class="buddy-btn" id="logoutBtn" type="button">Log Out</button>
+        </div>
+    </header>
+
+    <section class="bookings-hero">
+        <div class="container">
+            <div class="hero-flex">
+                <div class="hero-text">
+                    <span class="eyebrow">Dashboard</span>
+                    <h1>My Bookings</h1>
+                    <p>Track your HomeBuddy service requests, view appointment details, and manage your upcoming home service schedule.</p>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="Services.html" class="outline-btn">Browse Services</a>
+                    <a href="Providers.html" class="solid-btn">Book Another Service</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="dashboard-section">
+        <div class="container">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-label">Total Bookings</div>
+                    <div class="summary-value" id="totalCount">0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Upcoming</div>
+                    <div class="summary-value" id="upcomingCount">0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Completed</div>
+                    <div class="summary-value" id="completedCount">0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Estimated Spend</div>
+                    <div class="summary-value" id="spendTotal">₱0</div>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="searchInput" placeholder="Search provider, service, address, or reference...">
+                </div>
+
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="priceHigh">Highest Price</option>
+                    <option value="priceLow">Lowest Price</option>
+                </select>
+            </div>
+
+            <div class="bookings-layout" id="bookingsTarget"></div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-card">
+            <h2>Cancel this booking?</h2>
+            <p>This will remove the booking from your dashboard. You can still create a new booking anytime.</p>
+            <div class="modal-actions">
+                <button class="small-btn" type="button" onclick="closeConfirmModal()">Keep Booking</button>
+                <button class="small-btn danger" type="button" id="confirmDeleteBtn">Cancel Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const bookingsTarget = document.getElementById("bookingsTarget");
+        const searchInput = document.getElementById("searchInput");
+        const statusFilter = document.getElementById("statusFilter");
+        const sortFilter = document.getElementById("sortFilter");
+        const toast = document.getElementById("toast");
+        const confirmModal = document.getElementById("confirmModal");
+        const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+
+        let pendingDeleteReference = null;
+
+        const providerInitials = (name) => {
+            if (!name || name === "-") return "HB";
+            return name
+                .split(" ")
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(word => word[0])
+                .join("")
+                .toUpperCase();
+        };
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(window.__bookingToast);
+            window.__bookingToast = setTimeout(() => toast.classList.remove("show"), 2300);
+        }
+
+        function getBookings() {
+            return JSON.parse(localStorage.getItem("homebuddyBookings") || "[]");
+        }
+
+        function saveBookings(bookings) {
+            localStorage.setItem("homebuddyBookings", JSON.stringify(bookings));
+        }
+
+        function pesoToNumber(price) {
+            if (!price) return 0;
+            const number = String(price).replace(/[^\d.]/g, "");
+            return Number(number || 0);
+        }
+
+        function bookingStatus(booking) {
+            if (booking.status) return booking.status;
+
+            if (!booking.date || booking.date === "-") return "pending";
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const bookingDate = new Date(booking.date);
+            if (isNaN(bookingDate.getTime())) return "pending";
+
+            return bookingDate >= today ? "upcoming" : "completed";
+        }
+
+        function filteredBookings() {
+            const query = searchInput.value.trim().toLowerCase();
+            const status = statusFilter.value;
+            const sort = sortFilter.value;
+
+            let bookings = getBookings().filter(booking => {
+                const fullText = [
+                    booking.provider,
+                    booking.service,
+                    booking.address,
+                    booking.payment,
+                    booking.reference,
+                    booking.date,
+                    booking.time,
+                    booking.price
+                ].join(" ").toLowerCase();
+
+                const matchesQuery = !query || fullText.includes(query);
+                const matchesStatus = status === "all" || bookingStatus(booking) === status;
+
+                return matchesQuery && matchesStatus;
+            });
+
+            bookings.sort((a, b) => {
+                if (sort === "oldest") return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+                if (sort === "priceHigh") return pesoToNumber(b.price) - pesoToNumber(a.price);
+                if (sort === "priceLow") return pesoToNumber(a.price) - pesoToNumber(b.price);
+                return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+            });
+
+            return bookings;
+        }
+
+        function updateSummary() {
+            const bookings = getBookings();
+            const total = bookings.length;
+            const upcoming = bookings.filter(item => bookingStatus(item) === "upcoming").length;
+            const completed = bookings.filter(item => bookingStatus(item) === "completed").length;
+            const spend = bookings.reduce((sum, item) => sum + pesoToNumber(item.price), 0);
+
+            document.getElementById("totalCount").textContent = total;
+            document.getElementById("upcomingCount").textContent = upcoming;
+            document.getElementById("completedCount").textContent = completed;
+            document.getElementById("spendTotal").textContent = "₱" + spend.toLocaleString();
+        }
+
+        function renderBookings() {
+            updateSummary();
+
+            const bookings = filteredBookings();
+
+            if (!bookings.length) {
+                bookingsTarget.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">⌂</div>
+                        <h2>No bookings found</h2>
+                        <p>You do not have any matching bookings yet. Book a service from the Services or Providers page and it will appear here.</p>
+                        <a href="Services.html" class="solid-btn">Browse Services</a>
+                    </div>
+                `;
+                return;
+            }
+
+            bookingsTarget.innerHTML = bookings.map((booking, index) => {
+                const status = bookingStatus(booking);
+                const statusLabel = status.charAt(0).toUpperCase() + status.slice(1);
+                const reference = booking.reference || "HB-" + String(index + 1).padStart(5, "0");
+
+                return `
+                    <article class="booking-card" style="animation-delay:${Math.min(index * 0.05, 0.35)}s">
+                        <div>
+                            <div class="provider-line">
+                                <div class="avatar-circle">${providerInitials(booking.provider)}</div>
+                                <div>
+                                    <div class="provider-name">${booking.provider || "HomeBuddy Provider"}</div>
+                                    <div class="service-name">${booking.service || "Home Service"}</div>
+                                </div>
+                            </div>
+
+                            <div class="booking-meta">
+                                <span class="mini-pill">Reference: ${reference}</span>
+                                <span class="mini-pill">${booking.payment || "Payment pending"}</span>
+                                <span class="mini-pill">${booking.createdAt ? "Booked " + new Date(booking.createdAt).toLocaleDateString() : "New booking"}</span>
+                            </div>
+                        </div>
+
+                        <div class="booking-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Date</span>
+                                <span class="detail-value">${booking.date || "-"}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Time</span>
+                                <span class="detail-value">${booking.time || "-"}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Address</span>
+                                <span class="detail-value">${booking.address || "-"}</span>
+                            </div>
+                        </div>
+
+                        <div class="booking-side">
+                            <span class="status-badge ${status}">● ${statusLabel}</span>
+                            <div class="price">${booking.price || "₱0"}</div>
+                            <div class="card-actions">
+                                <button class="small-btn" type="button" onclick="markCompleted('${reference}')">Mark Done</button>
+                                <button class="small-btn danger" type="button" onclick="openConfirmModal('${reference}')">Cancel</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function markCompleted(reference) {
+            const bookings = getBookings().map(booking => {
+                const currentRef = booking.reference || "";
+                if (currentRef === reference) {
+                    return { ...booking, status: "completed" };
+                }
+                return booking;
+            });
+
+            saveBookings(bookings);
+            renderBookings();
+            showToast("Booking marked as completed.");
+        }
+
+        function openConfirmModal(reference) {
+            pendingDeleteReference = reference;
+            confirmModal.classList.add("active");
+        }
+
+        function closeConfirmModal() {
+            pendingDeleteReference = null;
+            confirmModal.classList.remove("active");
+        }
+
+        confirmDeleteBtn.addEventListener("click", function () {
+            if (!pendingDeleteReference) return;
+
+            const bookings = getBookings().filter(booking => booking.reference !== pendingDeleteReference);
+            saveBookings(bookings);
+            closeConfirmModal();
+            renderBookings();
+            showToast("Booking cancelled.");
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", function () {
+            localStorage.removeItem("homebuddySession");
+            showToast("Logged out successfully.");
+            setTimeout(() => window.location.href = "Login.html", 600);
+        });
+
+        searchInput.addEventListener("input", renderBookings);
+        statusFilter.addEventListener("change", renderBookings);
+        sortFilter.addEventListener("change", renderBookings);
+
+        window.addEventListener("scroll", function () {
+            document.querySelector("header").classList.toggle("scrolled", window.scrollY > 10);
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeConfirmModal();
+        });
+
+        renderBookings();
+    </script>
+</body>
+</html>
